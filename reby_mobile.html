@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Reby 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+    font-family:'Poppins',sans-serif;
+    padding:20px;
+    overflow:hidden;
+}
+
+.card{
+    background:white;
+    width:100%;
+    max-width:400px;
+    border-radius:20px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+    position:relative;
+}
+
+h1{
+    font-family:'Great Vibes',cursive;
+    font-size:2.5em;
+    color:#ff4b5c;
+    margin-bottom:15px;
+}
+
+.polaroid{
+    background:white;
+    padding:8px 8px 25px 8px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.3);
+    transform:rotate(-2deg);
+    margin-bottom:15px;
+}
+
+.polaroid img{
+    width:100%;
+    border-radius:5px;
+}
+
+.botones{
+    margin-top:15px;
+}
+
+button{
+    padding:10px 20px;
+    border:none;
+    border-radius:25px;
+    font-size:1em;
+    cursor:pointer;
+    margin:5px;
+}
+
+#si{background:#ff4b5c;color:white;}
+#no{background:#444;color:white;}
+
+#sobre{
+    display:none;
+    margin-top:20px;
+    background:#ff4b5c;
+    height:120px;
+    border-radius:10px;
+    position:relative;
+    cursor:pointer;
+}
+
+#sobre::after{
+    content:"💌";
+    font-size:40px;
+    position:absolute;
+    top:30px;
+    left:0;
+    right:0;
+}
+
+#carta{
+    display:none;
+    margin-top:15px;
+    font-size:0.9em;
+    line-height:1.6em;
+    max-height:200px;
+    overflow-y:auto;
+    white-space:pre-line;
+}
+
+textarea{
+    display:none;
+    width:100%;
+    margin-top:15px;
+    padding:10px;
+    border-radius:10px;
+    border:1px solid #ccc;
+}
+
+#enviar{
+    display:none;
+    background:#ff4b5c;
+    color:white;
+    margin-top:10px;
+}
+
+.firework{
+    position:fixed;
+    font-size:24px;
+    animation:boom 1s ease-out forwards;
+}
+
+@keyframes boom{
+    from{transform:scale(0);opacity:1;}
+    to{transform:scale(3);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Reby 💖</h1>
+
+    <div class="polaroid">
+        <img src="https://i.postimg.cc/3x3Ly1WZ/IMG-20260212-WA0002.jpg">
+    </div>
+
+    <p>¿Quieres ser mi San Valentín?</p>
+
+    <div class="botones">
+        <button id="si">Sí 💘</button>
+        <button id="no">No 😢</button>
+    </div>
+
+    <div id="sobre"></div>
+
+    <div id="carta"></div>
+
+    <textarea id="respuesta" placeholder="Escribe aquí tu respuesta..."></textarea>
+    <button id="enviar">Enviar 💖</button>
+</div>
+
+<audio id="musica" src="viento.mp3"></audio>
+
+<script>
+const texto=`Amor…
+
+Solo me queda agradecer a lo que sea que haya hecho que llegues a mi vida, porque conocerte fue lo más bonito que me pudo pasar. 
+Eres una chica hermosa en todos los sentidos, y todavía me sorprende que hayas visto algo en mí que muchos no notan. Eso te hace todavía más especial para mí.
+
+Me encanta todo de ti, hacer cualquier cosa contigo me hace feliz. Cuando estoy contigo no hay pensamientos malos, solo ganas de abrazarte, cuidarte y hacerte sonreír. Siempre pienso en cómo hacerte más feliz y en cómo darte tanto amor que nunca sientas mi ausencia, ni siquiera en la distancia.
+
+Te amo muchísimo. Y la verdad, no quiero nada más que estar contigo 💞💖`;
+
+let i=0;
+const carta=document.getElementById("carta");
+const sobre=document.getElementById("sobre");
+const siBtn=document.getElementById("si");
+const noBtn=document.getElementById("no");
+const musica=document.getElementById("musica");
+const textarea=document.getElementById("respuesta");
+const enviar=document.getElementById("enviar");
+
+noBtn.addEventListener("click",()=>{
+    alert("Piénsalo otra vez 😏💖");
+});
+
+siBtn.addEventListener("click",()=>{
+    musica.play();
+    sobre.style.display="block";
+});
+
+sobre.addEventListener("click",()=>{
+    sobre.style.display="none";
+    carta.style.display="block";
+    escribir();
+    textarea.style.display="block";
+    enviar.style.display="inline-block";
+});
+
+function escribir(){
+    if(i<texto.length){
+        carta.innerHTML+=texto.charAt(i);
+        i++;
+        setTimeout(escribir,25);
+    }
+}
+
+enviar.addEventListener("click",()=>{
+    lanzarFuegos();
+});
+
+function lanzarFuegos(){
+    for(let i=0;i<40;i++){
+        const f=document.createElement("div");
+        f.classList.add("firework");
+        f.innerHTML="✨";
+        f.style.left=Math.random()*100+"vw";
+        f.style.top=Math.random()*100+"vh";
+        document.body.appendChild(f);
+        setTimeout(()=>f.remove(),1000);
+    }
+}
+</script>
+
+</body>
+</html>
